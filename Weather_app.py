@@ -1,4 +1,4 @@
-from flask import Flask, render_template, request, jsonify
+from flask import Flask, render_template, request, jsonify, send_from_directory
 import requests
 import os
 from dotenv import load_dotenv
@@ -39,6 +39,9 @@ def index():
 
     return render_template("index.html", weather=weather, error=error)
 
+@app.route('/googlea1b2c3d4e5.html')
+def google_verify():
+    return send_from_directory('.', 'googleb6f1a8c95d5b1f4b.html')
 
 @app.route("/city-suggest")
 def city_suggest():
